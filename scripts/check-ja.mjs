@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-// 日本語の頁（front matter に `lang: ja`）を、元の英語の頁と並べて検査する。
+// 日本語のページ（front matter に `lang: ja`）を、元の英語のページと並べて検査する。
 //
 // 使い方: node scripts/check-ja.mjs <建てた _site>（repo の根で動かす）
 //
 // 規則（1〜4 は赤 = 終了コード 1。5 は注意 = GitHub Actions の warning を出して緑のまま）
-//   1. 日本語の頁が translation_of と source_commit を持ち、英語の頁・建てた頁・commit が在る
+//   1. 日本語のページが translation_of と source_commit を持ち、英語のページ・建てたページ・commit が在る
 //   2. 英日の本文の見出しの id の並びが同じ（目次と、#… のリンクが英日で同じ節を指す）
 //   3. 本文の <pre><code> の中身の並びが同じ（記録の例と文法は訳さない）
-//   4. 日本語の頁の href="#…" の行き先が、その頁の id に在る
-//   5. 英語の頁が source_commit の後で変わっていない（変わっていたら訳が古い）
+//   4. 日本語のページの href="#…" の行き先が、そのページの id に在る
+//   5. 英語のページが source_commit の後で変わっていない（変わっていたら訳が古い）
 //
-// 本文は layout の `<h1 class="nocount">`（頁の題）から `</div><!-- /.container -->` まで。
+// 本文は layout の `<h1 class="nocount">`（ページの題）から `</div><!-- /.container -->` まで。
 // 横の欄（目次・この文書について）とメニューは見ない。
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 const BODY_START = '<h1 class="nocount">';
 const BODY_END = "</div><!-- /.container -->";
 
-/** front matter の、1 段目の `key: value` だけを読む（この repo の頁はそれで足りる）。 */
+/** front matter の、1 段目の `key: value` だけを読む（この repo のページはそれで足りる）。 */
 export const parseFrontMatter = (text) => {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
   if (m === null) return {};
@@ -33,7 +33,7 @@ export const parseFrontMatter = (text) => {
   return out;
 };
 
-/** 頁の Markdown の場所から、`permalink: pretty` で建つ URL を返す（`a/b/index.md` → `/a/b/`）。 */
+/** ページの Markdown の場所から、`permalink: pretty` で建つ URL を返す（`a/b/index.md` → `/a/b/`）。 */
 export const pageUrl = (sourcePath) => {
   const p = sourcePath.split(sep).join("/");
   if (p === "index.md") return "/";
@@ -47,11 +47,11 @@ export const sourceCandidates = (url) => {
   return trimmed === "" ? ["index.md"] : [`${trimmed}/index.md`, `${trimmed}.md`];
 };
 
-/** 本文（頁の題から本文の終わりまで）を切り出す。layout が変わって目印が無ければ投げる。 */
+/** 本文（ページの題から本文の終わりまで）を切り出す。layout が変わって目印が無ければ投げる。 */
 export const mainBody = (html) => {
   const i = html.indexOf(BODY_START);
   const j = i < 0 ? -1 : html.indexOf(BODY_END, i);
-  if (i < 0 || j < 0) throw new Error("本文の目印（頁の題・container の終わり）が見つからない");
+  if (i < 0 || j < 0) throw new Error("本文の目印（ページの題・container の終わり）が見つからない");
   return html.slice(i, j);
 };
 
@@ -63,7 +63,7 @@ export const headingIds = (body) =>
 export const codeBlocks = (body) =>
   [...body.matchAll(/<pre\b[^>]*>\s*<code\b[^>]*>([\s\S]*?)<\/code>\s*<\/pre>/g)].map((m) => m[1]);
 
-/** 本文の、頁の中への リンクの行き先（`#` の後ろ）を、出てくる順に。 */
+/** 本文の、ページの中への リンクの行き先（`#` の後ろ）を、出てくる順に。 */
 export const fragmentLinks = (body) =>
   [...body.matchAll(/\shref="#([^"]*)"/g)].map((m) => m[1]);
 
@@ -103,13 +103,13 @@ export const checkPair = ({ enHtml, jaHtml }) => {
   }
   const ids = new Set(jaIds);
   for (const target of fragmentLinks(ja)) {
-    if (!ids.has(target)) issues.push({ rule: 4, message: `頁の中のリンクの行き先が無い: #${target}` });
+    if (!ids.has(target)) issues.push({ rule: 4, message: `ページの中のリンクの行き先が無い: #${target}` });
   }
   return issues;
 };
 
 /**
- * 規則 5。英語の頁が source_commit の後で変わったか。`git diff --quiet` は差があると 1 で終わる。
+ * 規則 5。英語のページが source_commit の後で変わったか。`git diff --quiet` は差があると 1 で終わる。
  * git は差し替えられる（試験のため）。
  */
 export const isStale = (sourceCommit, enPath, git = runGit) => {
@@ -158,7 +158,7 @@ const main = () => {
     .filter(({ fm }) => fm.lang === "ja");
 
   if (jaPages.length === 0) {
-    console.log("日本語の頁は 0（検査する対象がない）");
+    console.log("日本語のページは 0（検査する対象がない）");
     return;
   }
 
@@ -177,7 +177,7 @@ const main = () => {
     }
     const enPath = sourceCandidates(fm.translation_of).find((p) => existsSync(join(root, p)));
     if (enPath === undefined) {
-      error(path, 1, `translation_of の英語の頁が無い: ${fm.translation_of}`);
+      error(path, 1, `translation_of の英語のページが無い: ${fm.translation_of}`);
       continue;
     }
     if (runGit(["cat-file", "-e", `${fm.source_commit}^{commit}`]) !== 0) {
@@ -187,7 +187,7 @@ const main = () => {
     const enBuilt = builtPage(site, fm.translation_of);
     const jaBuilt = builtPage(site, jaUrl);
     if (!existsSync(enBuilt) || !existsSync(jaBuilt)) {
-      error(path, 1, `建てた頁が無い: ${existsSync(enBuilt) ? jaBuilt : enBuilt}`);
+      error(path, 1, `建てたページが無い: ${existsSync(enBuilt) ? jaBuilt : enBuilt}`);
       continue;
     }
     for (const issue of checkPair({
@@ -199,13 +199,13 @@ const main = () => {
     if (isStale(fm.source_commit, enPath)) {
       warnings++;
       console.log(
-        `::warning file=${path}::規則 5: 英語の頁 ${enPath} が source_commit（${fm.source_commit}）の後で変わった。` +
+        `::warning file=${path}::規則 5: 英語のページ ${enPath} が source_commit（${fm.source_commit}）の後で変わった。` +
           `git diff ${fm.source_commit} HEAD -- ${enPath} を読んで訳を直し、source_commit を進める`,
       );
     }
   }
 
-  console.log(`日本語の頁 ${jaPages.length}・赤 ${errors}・注意 ${warnings}`);
+  console.log(`日本語のページ ${jaPages.length}・赤 ${errors}・注意 ${warnings}`);
   if (errors > 0) process.exit(1);
 };
 

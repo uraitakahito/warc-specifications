@@ -15,7 +15,7 @@ defaults:
       path: "" # an empty string here means all files in the project
     values:
       layout: "default"
-      # 頁の言語。日本語の頁は front matter で lang: ja と書く
+      # ページの言語。日本語のページは front matter で lang: ja と書く
       lang: "en"
 
 exclude:

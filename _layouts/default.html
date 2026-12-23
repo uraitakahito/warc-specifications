@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{%- comment -%} 頁の言語（既定は en）と、画面の文言（_data/i18n.yml） {%- endcomment -%}
+{%- comment -%} ページの言語（既定は en）と、画面の文言（_data/i18n.yml） {%- endcomment -%}
 {%- assign lang = page.lang | default: "en" -%}
 {%- assign t = site.data.i18n[lang] -%}
 <html lang="{{ lang }}">
@@ -179,7 +179,7 @@ title="{{ t.view_on_github }}"><span class="glyphicon glyphicon-eye-open"></span
 title="{{ t.edit_on_github }}"><span class="glyphicon glyphicon-pencil"></span></a>
       </span>
 {% if lang == "ja" %}
-        原文は <a href="http://netpreserve.org/">IIPC</a> のメンバーが保守しています。この日本語の頁は <a href="{{ site.github_repository }}">uraitakahito/warc-specifications</a> の非公式訳です。原文と食い違うときは原文が優先します。
+        原文は <a href="http://netpreserve.org/">IIPC</a> のメンバーが保守しています。この日本語のページは <a href="{{ site.github_repository }}">uraitakahito/warc-specifications</a> の非公式訳です。原文と食い違うときは原文が優先します。
 {% else %}
         This project is maintained by members of the <a href="http://netpreserve.org/">IIPC</a>. This copy is served from the fork <a href="{{ site.github_repository }}">uraitakahito/warc-specifications</a> (upstream: <a href="{{ site.upstream_repository }}">iipc/warc-specifications</a>).
 {% endif %}
@@ -195,7 +195,7 @@ title="{{ t.edit_on_github }}"><span class="glyphicon glyphicon-pencil"></span><
     <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
     <script src="{{site.baseurl}}/assets/bootstrap/js/ie10-viewport-bug-workaround.js"></script>
     <script>
-      // 言語を切り替えるとき、いま見ている節（#…）を持って行く。英日の頁は見出しの id が同じ
+      // 言語を切り替えるとき、いま見ている節（#…）を持って行く。英日のページは見出しの id が同じ
       document.querySelectorAll("a.lang-switch").forEach(function (a) {
         a.addEventListener("click", function () { a.hash = location.hash; });
       });
@@ -204,7 +204,7 @@ title="{{ t.edit_on_github }}"><span class="glyphicon glyphicon-pencil"></span><
 {%- if byte_map %}
     <script>
       // 用語の見出しの横に、warc-byte-map で例を開く link を足す（表は _data/byte_map.yml）。
-      // 頁の本文（Markdown）は変えずに、建てた頁の見出しに後から足す
+      // ページの本文（Markdown）は変えずに、建てたページの見出しに後から足す
       (function () {
         var viewer = {{ site.data.byte_map.viewer | jsonify }};
         var sources = {{ site.data.byte_map.sources | jsonify }};
