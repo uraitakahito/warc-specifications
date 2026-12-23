@@ -1,8 +1,9 @@
 {
   "//": [
-    "日本語のページの検査（`scripts/check-ja.mjs`）を回すためだけの package。依存は持たない。",
+    "建てたサイトの検査を回すためだけの package。検査は 2 つ: 日本語のページ（`scripts/check-ja.mjs`）と、",
+    "warc-byte-map への link の表（`scripts/check-byte-map.mjs`）。依存は持たない。",
     "サイトには出さない（`_config.yml` の exclude）。CI（`.github/workflows/build.yml`）は、",
-    "GitHub Pages と同じ組み立てで建てた _site に対して npm run check を回す。"
+    "npm test の後、GitHub Pages と同じ組み立てで建てた _site に対して 2 つの検査を回す。"
   ],
   "name": "warc-specifications-ja",
   "private": true,
