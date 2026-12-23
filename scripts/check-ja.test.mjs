@@ -1,4 +1,4 @@
-// scripts/check-ja.mjs の試験。見本の HTML は、layout の本文の目印（頁の題と container の終わり）で
+// scripts/check-ja.mjs の試験。見本の HTML は、layout の本文の目印（ページの題と container の終わり）で
 // 挟んだ小さな物。規則ごとに、通る見本と、その規則に関わる所だけが違う落ちる見本を並べる。
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
@@ -57,13 +57,13 @@ describe("本文の切り出しと取り出し", () => {
     });
     assert.deepEqual(headingIds(mainBody(html)), ["a", "b"]);
   });
-  it("頁の題（id の無い h1）は数えない", () => {
+  it("ページの題（id の無い h1）は数えない", () => {
     assert.deepEqual(headingIds(mainBody(page('<h2 id="a">A</h2>'))), ["a"]);
   });
   it("本文の目印が無ければ投げる", () => {
     assert.throws(() => mainBody("<html></html>"), /目印/);
   });
-  it("コードの例と頁の中のリンクを順に取る", () => {
+  it("コードの例とページの中のリンクを順に取る", () => {
     const body = mainBody(EN);
     assert.deepEqual(codeBlocks(body), ["WARC/1.1\nWARC-Type: resource\n"]);
     assert.deepEqual(fragmentLinks(body), ["rules"]);
@@ -90,13 +90,13 @@ describe("規則 2〜4（英日の組）", () => {
     const ja = JA.replace("WARC-Type: resource", "WARC-Type: リソース");
     assert.deepEqual(checkPair({ enHtml: EN, jaHtml: ja }).map((i) => i.rule), [3]);
   });
-  it("規則 4: 頁の中のリンクの行き先が無ければ赤", () => {
+  it("規則 4: ページの中のリンクの行き先が無ければ赤", () => {
     const ja = JA.replace('href="#rules"', 'href="#nowhere"');
     assert.deepEqual(checkPair({ enHtml: EN, jaHtml: ja }).map((i) => i.rule), [4]);
   });
 });
 
-describe("規則 5（英語の頁の古さ）", () => {
+describe("規則 5（英語のページの古さ）", () => {
   it("git diff --quiet が 0 なら古くない", () => {
     assert.equal(isStale("abc1234", "a/index.md", () => 0), false);
   });
@@ -106,7 +106,7 @@ describe("規則 5（英語の頁の古さ）", () => {
   it("それ以外で終われば投げる（commit が無いなど）", () => {
     assert.throws(() => isStale("nope", "a/index.md", () => 128), /128/);
   });
-  it("渡す引数は diff --quiet <commit> HEAD -- <英語の頁>", () => {
+  it("渡す引数は diff --quiet <commit> HEAD -- <英語のページ>", () => {
     let seen;
     isStale("abc1234", "a/index.md", (args) => {
       seen = args;
