@@ -45,10 +45,10 @@ ja:
   github_homepage: GitHub の repo
   about: この文書について
   title: 題
-  latest_version: 最新の版
-  see_version: 版を見る
-  this_is_latest: これが最新の版です
-  previous_version: 前の版
+  latest_version: 最新バージョン
+  see_version: バージョンを見る
+  this_is_latest: これが最新バージョンです
+  previous_version: 前のバージョン
   none: なし
   view_issues: 上流の課題を GitHub で見る
   contents: 目次
